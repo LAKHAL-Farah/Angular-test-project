@@ -1,5 +1,8 @@
-<app-header (viewChanged)="onViewChanged($event)"></app-header>
+<app-header (viewChanged)="onViewChanged($event)" (userStatusToggle)="onUserStatusToggle()" [userStatus]="userStatus"></app-header>
 <app-leaderboard *ngIf="currentView === 'leaderboard'"></app-leaderboard>
 <app-user-status *ngIf="currentView === 'status'"></app-user-status>
-<app-suggestions-list *ngIf="currentView === 'suggestions'"></app-suggestions-list>
+<router-outlet></router-outlet>
 <app-footer></app-footer>
+
+<!-- User Status Popup - Floating on top -->
+<app-user-status-popup [showPopup]="showUserStatusPopup" [currentStatus]="userStatus" (onClose)="showUserStatusPopup = false" (statusChanged)="onUserStatusChanged($event)"></app-user-status-popup>

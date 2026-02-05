@@ -1,0 +1,60 @@
+<div class="detail-container" *ngIf="suggestion">
+  <div class="detail-header">
+    <button class="back-button" (click)="goBack()">← Back to list</button>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-header-content">
+      <h1 class="detail-title">{{ suggestion.title }}</h1>
+      <span 
+        class="status-badge"
+        [ngClass]="statusClass(suggestion)">
+        {{ suggestion.status.replace('_',' ') | titlecase }}
+      </span>
+    </div>
+
+    <div class="detail-meta">
+      <div class="meta-item">
+        <span class="meta-label">Category</span>
+        <span class="meta-value">{{ suggestion.category }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Date</span>
+        <span class="meta-value">{{ suggestion.date | date:'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Likes</span>
+        <span class="meta-value">{{ suggestion.likes }}</span>
+      </div>
+    </div>
+
+    <div class="detail-description">
+      <h2>Description</h2>
+      <p>{{ suggestion.description }}</p>
+    </div>
+
+    <div class="detail-actions">
+      <button
+        class="btn-like"
+        [class.liked]="suggestion.liked"
+        (click)="onLike(suggestion)">
+        {{ suggestion.likes }} {{ suggestion.likes === 1 ? 'Like' : 'Likes' }}
+        <span class="icon">👍</span>
+      </button>
+
+      <button
+        class="btn-favorite"
+        [class.favorited]="suggestion.isFavorite"
+        (click)="onToggleFavorite(suggestion)">
+        {{ suggestion.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
+        <span class="icon">⭐</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="not-found" *ngIf="!suggestion">
+  <p>Suggestion not found</p>
+  <button class="back-button" (click)="goBack()">← Back to list</button>
+</div>
+

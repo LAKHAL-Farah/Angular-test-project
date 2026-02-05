@@ -1,9 +1,16 @@
 .user-status-container {
+  position: fixed;
+  top: 90px;
+  right: 20px;
   padding: 2rem;
   background: var(--panel, #1e1e2e);
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  max-width: 500px;
+  width: min(500px, calc(100vw - 40px));
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  z-index: 1001;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
 }
 
 .title {
@@ -105,6 +112,12 @@
 @media (max-width: 700px) {
   .user-status-container {
     padding: 1.5rem;
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 80px;
+    width: auto;
+    max-height: calc(100vh - 140px);
   }
 
   .user-item {

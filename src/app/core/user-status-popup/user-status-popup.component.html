@@ -1,0 +1,48 @@
+<!-- Popup Overlay -->
+<div class="popup-overlay" *ngIf="showPopup" (click)="closePopup()"></div>
+
+<!-- Status Popup Card - Floating on top -->
+<div class="status-popup" *ngIf="showPopup" [@popupAnimation]>
+  <!-- Arrow pointing up -->
+  <div class="popup-arrow"></div>
+
+  <!-- Popup Content -->
+  <div class="popup-header">
+    <div class="popup-avatar">{{ currentUser.avatar }}</div>
+    <div class="user-info">
+      <h3 class="user-name">{{ currentUser.name }}</h3>
+      <div class="status-display">
+        <span class="status-dot" [style.background-color]="getStatusColor()"></span>
+        <span class="status-text">{{ getStatusLabel() }}</span>
+      </div>
+      <p class="last-seen" *ngIf="currentUser.status !== 'online'">Last seen {{ currentUser.lastSeen }}</p>
+    </div>
+  </div>
+
+  <!-- Status Options -->
+  <div class="popup-divider"></div>
+  <div class="status-options">
+    <button 
+      class="status-option"
+      [class.active]="currentUser.status === 'online'"
+      (click)="setStatus('online')">
+      <span class="option-dot online"></span>
+      <span class="option-label">Online</span>
+    </button>
+    <button 
+      class="status-option"
+      [class.active]="currentUser.status === 'away'"
+      (click)="setStatus('away')">
+      <span class="option-dot away"></span>
+      <span class="option-label">Away</span>
+    </button>
+    <button 
+      class="status-option"
+      [class.active]="currentUser.status === 'offline'"
+      (click)="setStatus('offline')">
+      <span class="option-dot offline"></span>
+      <span class="option-label">Offline</span>
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,207 @@
+.user-status-container {
+  position: relative;
+}
+
+/* Status Popup Card - Fixed Position */
+.status-popup {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  width: 320px;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.4);
+  z-index: 1000;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+/* Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Popup Arrow */
+.popup-arrow {
+  position: absolute;
+  top: -8px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(255,255,255,0.08);
+  z-index: 1001;
+}
+
+/* Popup Header */
+.popup-header {
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.popup-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(124,92,255,0.4), rgba(124,92,255,0.2));
+  border: 2px solid rgba(124,92,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.status-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-status 2s infinite;
+}
+
+.status-text {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.last-seen {
+  color: var(--muted-3);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Divider */
+.popup-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+
+/* Status Options */
+.status-options {
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 200ms ease;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.status-option:hover {
+  background: rgba(124,92,255,0.1);
+  color: white;
+  border-color: rgba(124,92,255,0.2);
+}
+
+.status-option.active {
+  background: linear-gradient(135deg, rgba(124,92,255,0.2), rgba(124,92,255,0.1));
+  border-color: rgba(124,92,255,0.3);
+  color: white;
+  box-shadow: 0 4px 12px rgba(124,92,255,0.1);
+}
+
+.option-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.option-dot.online {
+  background-color: #31a24c;
+  box-shadow: 0 0 6px rgba(49,162,76,0.4);
+}
+
+.option-dot.away {
+  background-color: #ffa500;
+  box-shadow: 0 0 6px rgba(255,165,0,0.4);
+}
+
+.option-dot.offline {
+  background-color: #8a8d91;
+  box-shadow: 0 0 6px rgba(138,141,145,0.4);
+}
+
+.option-label {
+  flex: 1;
+  text-align: left;
+}
+
+@keyframes pulse-status {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(49,162,76,0.5);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(49,162,76,0.8);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .status-popup {
+    position: fixed;
+    top: auto;
+    bottom: 80px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .popup-arrow {
+    display: none;
+  }
+}

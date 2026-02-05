@@ -1,0 +1,103 @@
+.notfound-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 160px);
+  background: transparent;
+  position: relative;
+  padding: 2rem;
+}
+
+.notfound-container::before {
+  content: '';
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: -220px;
+  height: 720px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(239,68,68,0.25) 0%, rgba(239,68,68,0.12) 18%, rgba(124,92,255,0.06) 36%, rgba(124,92,255,0.02) 52%, transparent 70%);
+  filter: blur(84px) saturate(1.1);
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
+.notfound-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: slideInDown 0.6s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notfound-code {
+  font-size: 8rem;
+  font-weight: 900;
+  margin: 0 0 1rem 0;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shake 0.5s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+h2 {
+  color: var(--muted);
+  font-size: 2.5rem;
+  margin: 0 0 1rem 0;
+  animation: slideInUp 0.6s ease-out 0.1s backwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+p {
+  color: var(--muted-2);
+  font-size: 1.1rem;
+  margin: 0 0 2rem 0;
+  animation: slideInUp 0.6s ease-out 0.2s backwards;
+}
+
+.back-button {
+  background: linear-gradient(135deg, #7C5CFF, #9274FF);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 300ms ease;
+  box-shadow: 0 8px 24px rgba(124,92,255,0.3);
+  animation: slideInUp 0.6s ease-out 0.3s backwards;
+}
+
+.back-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(124,92,255,0.4);
+  background: linear-gradient(135deg, #9274FF, #A78BFA);
+}

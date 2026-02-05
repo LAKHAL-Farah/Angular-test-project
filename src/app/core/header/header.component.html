@@ -1,13 +1,21 @@
 <header class="header">
   <div class="header-content">
-    <div class="logo">
+    <div class="logo" routerLink="/home" class="logo-link">
       <span>Campus Ideas</span>
     </div>
     <nav class="navigation">
-      <a href="#" class="nav-link">Accueil</a>
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Accueil</a>
       <button (click)="changeView('leaderboard')" [ngClass]="{'active': currentView === 'leaderboard'}" class="nav-link">Leaderboard</button>
-      <button (click)="changeView('status')" [ngClass]="{'active': currentView === 'status'}" class="nav-link">Status</button>
-      <button (click)="changeView('suggestions')" [ngClass]="{'active': currentView === 'suggestions'}" class="nav-link">Suggestions</button>
+      <button (click)="toggleStatusView()" [ngClass]="{'active': currentView === 'status'}" class="nav-link">Status</button>
+      <a routerLink="/suggestions" routerLinkActive="active" class="nav-link">Suggestions</a>
     </nav>
+    <div class="header-right">
+      <button class="avatar-btn" title="User">
+        <div class="avatar-wrapper">
+          <div class="avatar">JD</div>
+          <div class="status-indicator" [style.background-color]="getStatusColor()"></div>
+        </div>
+      </button>
+    </div>
   </div>
 </header>
