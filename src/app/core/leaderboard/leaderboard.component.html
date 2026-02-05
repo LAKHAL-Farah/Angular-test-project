@@ -1,0 +1,104 @@
+<div class="leaderboard-container">
+  <div class="leaderboard-header">
+    <h1 class="title">🏆 Leaderboard</h1>
+    <p class="subtitle">Top contributors making a difference</p>
+  </div>
+
+  <!-- Time Filter -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <button 
+        (click)="setTimeFilter('weekly')" 
+        [class.active]="timeFilter === 'weekly'"
+        class="filter-btn">
+        Weekly
+      </button>
+      <button 
+        (click)="setTimeFilter('monthly')" 
+        [class.active]="timeFilter === 'monthly'"
+        class="filter-btn">
+        Monthly
+      </button>
+      <button 
+        (click)="setTimeFilter('alltime')" 
+        [class.active]="timeFilter === 'alltime'"
+        class="filter-btn">
+        All Time
+      </button>
+    </div>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="category-tabs">
+    <button 
+      (click)="setCategoryFilter('active')" 
+      [class.active]="categoryFilter === 'active'"
+      class="category-tab">
+      <span class="tab-icon">🔥</span>
+      Most Active
+    </button>
+    <button 
+      (click)="setCategoryFilter('liked')" 
+      [class.active]="categoryFilter === 'liked'"
+      class="category-tab">
+      <span class="tab-icon">💎</span>
+      Most Liked
+    </button>
+    <button 
+      (click)="setCategoryFilter('rising')" 
+      [class.active]="categoryFilter === 'rising'"
+      class="category-tab">
+      <span class="tab-icon">🚀</span>
+      Rising Stars
+    </button>
+  </div>
+
+  <!-- Leaderboard List -->
+  <div class="leaderboard-list" [@listAnimation]="users.length">
+    <div 
+      *ngFor="let user of users; let i = index" 
+      [class.top-one]="user.rank === 1"
+      [class.top-two]="user.rank === 2"
+      [class.top-three]="user.rank === 3"
+      class="leaderboard-item">
+      
+      <!-- Rank Badge -->
+      <div class="rank-badge" [class.top-rank]="isTopThree(user.rank)">
+        <span class="rank-number">{{ user.rank }}</span>
+        <div class="rank-change" *ngIf="getRankChange(user) !== 0">
+          <span *ngIf="getRankChange(user) > 0" class="rank-up">
+            ▲ {{ getRankChange(user) }}
+          </span>
+          <span *ngIf="getRankChange(user) < 0" class="rank-down">
+            ▼ {{ Math.abs(getRankChange(user)) }}
+          </span>
+        </div>
+      </div>
+
+      <!-- User Info -->
+      <div class="user-info">
+        <div class="avatar" [class.glow]="isTopThree(user.rank)">
+          {{ user.avatar }}
+        </div>
+        <div class="user-details">
+          <div class="user-name">
+            {{ user.name }}
+            <span *ngIf="user.badge" class="badge-emoji">{{ user.badge }}</span>
+          </div>
+          <div class="user-stats">Rank #{{ user.rank }}</div>
+        </div>
+      </div>
+
+      <!-- Score -->
+      <div class="score">
+        <div class="score-value">{{ user.score }}</div>
+        <div class="score-label">points</div>
+      </div>
+
+      <!-- Crown for top 3 -->
+      <div class="crown" *ngIf="user.rank === 1">👑</div>
+      <div class="medal" *ngIf="user.rank === 2">🥈</div>
+      <div class="medal" *ngIf="user.rank === 3">🥉</div>
+    </div>
+  </div>
+</div>

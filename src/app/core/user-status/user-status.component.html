@@ -1,0 +1,9 @@
+<div class="user-status-container">
+  <h2 class="title">User Status</h2>
+  <ul class="user-list">
+    <li *ngFor="let user of users" [ngClass]="'status-' + user.status" class="user-item">
+      <span class="user-name">{{ user.name }}</span>
+      <span class="user-status-badge">{{ user.status | titlecase }}</span>
+    </li>
+  </ul>
+</div>

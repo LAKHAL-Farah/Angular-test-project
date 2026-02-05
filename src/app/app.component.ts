@@ -7,4 +7,9 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'angular';
+  currentView: string = 'suggestions';
+
+  onViewChanged(view: string) {
+    this.currentView = view;
+  }
 }

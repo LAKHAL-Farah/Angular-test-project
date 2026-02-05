@@ -1,0 +1,23 @@
+.footer{
+  /* compact dark panel */
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  color: var(--muted-2);
+  padding: 1rem 1.25rem;
+  text-align:center;
+  margin-top:auto;
+  border-radius:10px;
+  border:1px solid var(--glass);
+  box-shadow: var(--card-shadow), 0 0 28px rgba(124,92,255,0.04) inset;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:transform 160ms ease, box-shadow 160ms ease;
+  font-size:0.95rem;
+}
+
+.footer a{color:var(--muted-2); text-decoration:none; border-bottom:1px dashed rgba(255,255,255,0.03); padding-bottom:1px}
+.footer a:hover{color:var(--muted); border-bottom-color: rgba(124,92,255,0.22); transform:translateY(-2px)}
+.footer small{display:block;color:var(--muted-3); margin-top:6px}
+
+@media (max-width:600px){
+  .footer{padding:0.75rem 1rem; border-radius:8px; font-size:0.9rem}
+}
