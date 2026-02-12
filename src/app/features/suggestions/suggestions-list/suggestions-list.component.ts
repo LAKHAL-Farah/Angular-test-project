@@ -1,11 +1,15 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Suggestion } from '../../../models/suggestion';
 
 @Component({
   selector: 'app-suggestions-list',
   templateUrl: './suggestions-list.component.html',
   styleUrls: ['./suggestions-list.component.css'],
+  standalone: true,
+  imports: [CommonModule, FormsModule]
 })
 export class SuggestionsListComponent {
   searchTerm: string = '';

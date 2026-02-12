@@ -5,7 +5,7 @@
     </div>
     <nav class="navigation">
       <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Accueil</a>
-      <button (click)="changeView('leaderboard')" [ngClass]="{'active': currentView === 'leaderboard'}" class="nav-link">Leaderboard</button>
+      <a routerLink="/leaderboard" routerLinkActive="active" class="nav-link">Leaderboard</a>
       <button (click)="toggleStatusView()" [ngClass]="{'active': currentView === 'status'}" class="nav-link">Status</button>
       <a routerLink="/suggestions" routerLinkActive="active" class="nav-link">Suggestions</a>
     </nav>

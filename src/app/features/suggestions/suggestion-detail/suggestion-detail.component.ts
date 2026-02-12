@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { Suggestion } from '../../../models/suggestion';
 
 @Component({
   selector: 'app-suggestion-detail',
   templateUrl: './suggestion-detail.component.html',
-  styleUrl: './suggestion-detail.component.css'
+  styleUrl: './suggestion-detail.component.css',
+  standalone: true,
+  imports: [CommonModule]
 })
 export class SuggestionDetailComponent implements OnInit {
   suggestion: Suggestion | null = null;
