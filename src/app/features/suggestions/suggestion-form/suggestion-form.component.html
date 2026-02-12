@@ -1,0 +1,51 @@
+<div class="form-container">
+  <div class="form-card">
+    <h1 class="form-title">Ajouter une suggestion</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="title">Titre</label>
+        <input id="title" type="text" formControlName="title" placeholder="Titre de la suggestion" />
+        <div class="error" *ngIf="title?.touched && title?.invalid">
+          <span *ngIf="title?.errors?.['required']">Le titre est obligatoire.</span>
+          <span *ngIf="title?.errors?.['minlength']">Le titre doit contenir au moins 5 caracteres.</span>
+          <span *ngIf="title?.errors?.['pattern']">Le titre doit commencer par une majuscule et contenir uniquement des lettres.</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="description">Description</label>
+        <textarea id="description" rows="5" formControlName="description" placeholder="Decrivez votre suggestion"></textarea>
+        <div class="error" *ngIf="description?.touched && description?.invalid">
+          <span *ngIf="description?.errors?.['required']">La description est obligatoire.</span>
+          <span *ngIf="description?.errors?.['minlength']">La description doit contenir au moins 30 caracteres.</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="category">Categorie</label>
+        <select id="category" formControlName="category">
+          <option value="" disabled>Selectionner une categorie</option>
+          <option *ngFor="let item of categories" [value]="item">{{ item }}</option>
+        </select>
+        <div class="error" *ngIf="category?.touched && category?.invalid">
+          <span *ngIf="category?.errors?.['required']">La categorie est obligatoire.</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="date">Date</label>
+          <input id="date" type="date" formControlName="date" />
+        </div>
+
+        <div class="form-field">
+          <label for="status">Statut</label>
+          <input id="status" type="text" [value]="form.getRawValue().status" readonly />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="form.invalid">Soumettre</button>
+    </form>
+  </div>
+</div>

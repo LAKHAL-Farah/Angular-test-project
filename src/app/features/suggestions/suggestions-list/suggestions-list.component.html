@@ -1,5 +1,8 @@
 <div class="list-suggestion-container">
-  <h1 class="page-title">Liste des suggestions</h1>
+  <div class="title-row">
+    <h1 class="page-title">Liste des suggestions</h1>
+    <a class="btn-add" routerLink="/suggestions/new">Ajouter suggestion</a>
+  </div>
 
   <div class="search-container">
     <input 
@@ -24,7 +27,7 @@
       <p class="suggestion-description">{{suggestion.description}}</p>
 
       <div class="card-footer">
-        <span 
+        <span
           class="status-badge"
           [ngClass]="statusClass(suggestion)">
           {{ suggestion.status.replace('_',' ') | titlecase }}
